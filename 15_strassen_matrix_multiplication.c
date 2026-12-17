@@ -125,6 +125,32 @@ int main(void) {
 }
 
 /*
+Algorithm (Strassen's Matrix Multiplication):
+1. Base Case: If n == 1, C[0][0] = A[0][0] * B[0][0].
+2. Divide A and B into (n/2 x n/2) quadrants: A11..A22 and B11..B22.
+3. Compute 7 recursive products (reducing 8 multiplications to 7):
+   M1 = (A11 + A22)(B11 + B22)
+   M2 = (A21 + A22)B11
+   M3 = A11(B12 - B22)
+   M4 = A22(B21 - B11)
+   M5 = (A11 + A12)B22
+   M6 = (A21 - A11)(B11 + B12)
+   M7 = (A12 - A22)(B21 + B22)
+4. Combine into quadrants of C:
+   C11 = M1 + M4 - M5 + M7,  C12 = M3 + M5
+   C21 = M2 + M4,            C22 = M1 - M2 + M3 + M6
+Recurrence: T(n) = 7T(n/2) + O(n^2) => Time Complexity: O(n^log2(7)) ~ O(n^2.81).
+
+Diagram (Strassen's 7-Product Flow):
+   [A11..A22] & [B11..B22]
+             |
+             v  (10 matrix add/sub)
+      M1, M2, M3, M4, M5, M6, M7   (only 7 recursive multiplications)
+             |
+             v  (8 matrix add/sub)
+       [ C11  C12 ]
+       [ C21  C22 ]
+
 Sample Output:
 Matrix A:
    1    2    3    4 

@@ -31,6 +31,20 @@ int main(void) {
 }
 
 /*
+Algorithm (Find All Pairs with Given Sum - Brute Force):
+1. Run outer loop i from 0 to n - 2.
+2. Run inner loop j from i + 1 to n - 1.
+3. Check if arr[i] + arr[j] == target; if true, print the pair (arr[i], arr[j]).
+4. If no pairs match, print "No pairs found."
+Time Complexity: O(n^2), Space Complexity: O(1).
+
+Diagram (Nested Pair Checking for Target = 6):
+  Array: [ 1,  5,  7, -1,  5,  3,  3 ]
+           |   ^           ^
+           +---+- 1+5=6    +- 1+5=6
+                   |   ^
+                   +---+- 7+(-1)=6     3+3=6
+
 Sample Output:
 Array elements: 1 5 7 -1 5 3 3 
 Pairs with sum 6:

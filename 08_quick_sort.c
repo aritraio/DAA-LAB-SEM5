@@ -49,6 +49,22 @@ int main(void) {
 }
 
 /*
+Algorithm (Quick Sort - Divide and Conquer):
+1. If low < high:
+   a. Partition arr[low..high] around a pivot (arr[high]) so elements <= pivot
+      move left and elements > pivot move right; let pivot index be pi.
+   b. Recursively sort left subarray: quickSort(arr, low, pi - 1).
+   c. Recursively sort right subarray: quickSort(arr, pi + 1, high).
+Time Complexity: Best/Avg O(n log n), Worst O(n^2), Space Complexity: O(log n).
+
+Diagram (Partitioning around Pivot = 5):
+  Initial:  [ 10,  7,  8,  9,  1,  5 ]   pivot = 5
+                                   ^
+  Scan:     [  1 | 7,  8,  9, 10,  5 ]   (1 <= 5 moved to front)
+  Swap:     [  1 | 5 | 8,  9, 10,  7 ]   pivot placed at index 1
+              /         \
+         [ 1 ]     [ 8, 9, 10, 7 ]       recurse left & right
+
 Sample Output:
 Original array: 10 7 8 9 1 5 
 Sorted array:   1 5 7 8 9 10 

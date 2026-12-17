@@ -99,6 +99,25 @@ int main(void) {
 }
 
 /*
+Algorithm (Matrix Multiplication using Divide and Conquer):
+1. Base Case: If n == 1, C[0][0] = A[0][0] * B[0][0].
+2. Divide matrices A and B (size n x n) into four (n/2 x n/2) submatrices:
+   A11, A12, A21, A22 and B11, B12, B21, B22.
+3. Conquer using 8 recursive multiplications and 4 additions:
+   C11 = A11*B11 + A12*B21
+   C12 = A11*B12 + A12*B22
+   C21 = A21*B11 + A22*B21
+   C22 = A21*B12 + A22*B22
+4. Combine C11, C12, C21, C22 into result matrix C.
+Recurrence: T(n) = 8T(n/2) + O(n^2) => Time Complexity: O(n^3).
+
+Diagram (4-Quadrant Block Partitioning):
+  +-----+-----+     +-----+-----+     +-----------------+-----------------+
+  | A11 | A12 |     | B11 | B12 |     | A11*B11+A12*B21 | A11*B12+A12*B22 |
+  +-----+-----+  x  +-----+-----+  =  +-----------------+-----------------+
+  | A21 | A22 |     | B21 | B22 |     | A21*B11+A22*B21 | A21*B12+A22*B22 |
+  +-----+-----+     +-----+-----+     +-----------------+-----------------+
+
 Sample Output:
 Matrix A:
    1    2    3    4 

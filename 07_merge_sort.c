@@ -50,6 +50,28 @@ int main(void) {
 }
 
 /*
+Algorithm (Merge Sort - Divide and Conquer):
+1. Base Case: If left >= right, the subarray has <= 1 element (already sorted).
+2. Divide: Find mid = left + (right - left) / 2.
+3. Conquer: Recursively sort left half mergeSort(arr, left, mid) and right half mergeSort(arr, mid + 1, right).
+4. Combine: Merge the two sorted halves using temporary arrays L[] and R[].
+Time Complexity: O(n log n) in all cases, Space Complexity: O(n).
+
+Diagram (Divide & Merge Tree):
+                [38, 27, 43, 3, 9, 82, 10]
+                 /                      \
+       [38, 27, 43, 3]              [9, 82, 10]        (Divide)
+        /          \                  /       \
+    [38, 27]     [43, 3]          [9, 82]    [10]
+     /    \       /    \           /    \      |
+   [38]  [27]   [43]   [3]       [9]   [82]  [10]
+     \    /       \    /           \    /      |
+    [27, 38]     [3, 43]          [9, 82]    [10]      (Merge)
+        \          /                  \       /
+      [3, 27, 38, 43]               [9, 10, 82]
+                 \                      /
+                [3, 9, 10, 27, 38, 43, 82]
+
 Sample Output:
 Original array: 38 27 43 3 9 82 10 
 Sorted array:   3 9 10 27 38 43 82 

@@ -36,6 +36,21 @@ int main(void) {
 }
 
 /*
+Algorithm (Graph Representation using Adjacency Matrix):
+1. Create a V x V 2D matrix initialized to 0.
+2. For each undirected edge (u, v), set matrix[u][v] = 1 and matrix[v][u] = 1.
+   (For a weighted graph, store edge weight instead of 1.)
+3. Print the V x V matrix row by row.
+Space Complexity: O(V^2), Edge Lookup Time: O(1).
+
+Diagram (Undirected Graph & Its Adjacency Matrix):
+     (0)-------(1)            0  1  2  3
+      |       /           0 [ 0  1  1  0 ]
+      |      /            1 [ 1  0  1  0 ]
+     (2)----/             2 [ 1  1  0  1 ]
+      |                   3 [ 0  0  1  0 ]
+     (3)
+
 Sample Output:
 Adjacency Matrix (4 vertices):
    0 1 2 3 

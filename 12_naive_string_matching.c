@@ -35,6 +35,23 @@ int main(void) {
 }
 
 /*
+Algorithm (Naive String Matching - Brute Force):
+1. Let n = length(text) and m = length(pattern).
+2. Slide pattern over text for shift i = 0 to n - m:
+   a. Compare pattern[0..m-1] with text[i..i+m-1].
+   b. If all m characters match, print "Pattern found at index i".
+3. If no shift matches, print "Pattern not found."
+Time Complexity: Best O(n), Worst O(m * n), Space Complexity: O(1).
+
+Diagram (Sliding Window):
+  Text:    A A B A A C A A D A A B A A B A
+           |___|             |___| |___|
+  i = 0:   A A B A  (Match!)
+  i = 1:     A A B A (Mismatch at j=1)
+  ...
+  i = 9:                     A A B A  (Match!)
+  i = 12:                          A A B A  (Match!)
+
 Sample Output:
 Text:    AABAACAADAABAABA
 Pattern: AABA

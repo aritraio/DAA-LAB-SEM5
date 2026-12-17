@@ -37,6 +37,21 @@ int main(void) {
 }
 
 /*
+Algorithm (Selection Sort):
+1. For i = 0 to n - 2:
+   a. Assume minIdx = i.
+   b. Scan unsorted subarray j = i + 1 to n - 1 to find the smallest element;
+      if arr[j] < arr[minIdx], update minIdx = j.
+   c. Swap arr[i] with arr[minIdx].
+Time Complexity: O(n^2) in all cases, Space Complexity: O(1) in-place.
+
+Diagram (Pass-by-Pass Minimum Selection):
+  Initial: [ 64 | 25  12  22  11 ]   min = 11 -> swap(64, 11)
+  Pass 1:  [ 11 | 25  12  22  64 ]   min = 12 -> swap(25, 12)
+  Pass 2:  [ 11   12 | 25  22  64 ]  min = 22 -> swap(25, 22)
+  Pass 3:  [ 11   12   22 | 25  64 ] min = 25 -> already in place
+  Sorted:  [ 11   12   22   25  64 ]
+
 Sample Output:
 Original array: 64 25 12 22 11 
 Sorted array:   11 12 22 25 64 

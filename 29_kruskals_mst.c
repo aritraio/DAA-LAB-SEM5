@@ -69,6 +69,24 @@ int main(void) {
 }
 
 /*
+Algorithm (Kruskal's Minimum Spanning Tree - Greedy + Disjoint Set):
+1. Sort all E edges in ascending order of weight.
+2. Initialize Disjoint Set: parent[i] = i for every vertex i = 0..V-1.
+3. For each edge (u, v, w) in sorted order (until V - 1 edges are picked):
+   a. Find roots: uRoot = findParent(u), vRoot = findParent(v).
+   b. If uRoot != vRoot (no cycle formed):
+      include edge (u, v) in MST, add weight w, and call unionSets(uRoot, vRoot).
+Time Complexity: O(E log E), Space Complexity: O(V).
+
+Diagram (Sorted Edge Selection):
+  Sorted Edges: (2-3:4), (0-3:5), (0-2:6), (0-1:10), (1-3:15)
+
+     (0)---10---(1)         Step 1: Add (2-3, w=4)
+      | \                   Step 2: Add (0-3, w=5)
+      5  \6                 Step 3: Skip (0-2, w=6) -> forms cycle 0-3-2-0!
+      |   \                 Step 4: Add (0-1, w=10) -> 3 edges = V-1, Done!
+     (3)-4-(2)              Total Cost = 4 + 5 + 10 = 19
+
 Sample Output:
 Edge   Weight
 2 - 3    4

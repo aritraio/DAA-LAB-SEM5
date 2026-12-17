@@ -60,6 +60,25 @@ int main(void) {
 }
 
 /*
+Algorithm (Bellman-Ford Shortest Path - Dynamic Programming):
+1. Initialize dist[] = INF for all vertices, dist[src] = 0.
+2. Repeat V - 1 times:
+   For each directed edge (u, v) with weight w:
+     if dist[u] != INF and dist[u] + w < dist[v],
+       dist[v] = dist[u] + w.
+3. Negative Cycle Check: loop once more over all E edges;
+   if dist[u] + w < dist[v] for any edge, report negative-weight cycle.
+Time Complexity: O(V * E), Space Complexity: O(V).
+
+Diagram (Weighted Graph with Negative Edges):
+        -1         2
+   (0)----->(1)------->(4)     Distances from 0 after V-1 relaxations:
+    |      / | \       /       dist[0] = 0
+  4 |    3/  |2 \1   /-3       dist[1] = -1  (0 -> 1)
+    v    v   v   v  v          dist[2] =  2  (0 -> 1 -> 2)
+   (2)<-----(3)<----+          dist[3] = -2  (0 -> 1 -> 4 -> 3)
+        5                      dist[4] =  1  (0 -> 1 -> 4)
+
 Sample Output:
 Vertex   Distance from Source 0
   0		0

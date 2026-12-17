@@ -55,6 +55,26 @@ int main(void) {
 }
 
 /*
+Algorithm (N-Queens Problem - Backtracking):
+1. Start from column col = 0.
+2. Base Case: If col >= N, all N queens are placed; return true (solution found).
+3. For each row = 0 to N - 1:
+   a. Check isSafe(board, row, col): no queen in same row on left,
+      upper-left diagonal, or lower-left diagonal.
+   b. If safe: place queen (board[row][col] = 1).
+   c. Recurse for col + 1. If it returns true, return true.
+   d. Otherwise, remove queen (board[row][col] = 0) and backtrack.
+4. If no row works in this column, return false.
+Time Complexity: O(N!), Space Complexity: O(N^2).
+
+Diagram (4-Queens Backtracking Board):
+    col 0   1   2   3
+  row 0 [ . | . | Q | . ]
+  row 1 [ Q | . | . | . ]
+  row 2 [ . | . | . | Q ]
+  row 3 [ . | Q | . | . ]
+  (Each row, col, and diagonal has at most 1 Queen)
+
 Sample Output:
 N-Queens Solution for N = 4:
 . . Q . 

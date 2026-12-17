@@ -57,6 +57,24 @@ int main(void) {
 }
 
 /*
+Algorithm (Fractional Knapsack - Greedy):
+1. Compute value-to-weight ratio (ratio[i] = value[i] / weight[i]) for each item.
+2. Sort items in descending order of ratio.
+3. Initialize totalValue = 0, remaining = capacity.
+4. For each item i in sorted order:
+   a. If items[i].weight <= remaining: take 100% of item i, add value,
+      and subtract weight from remaining.
+   b. Else: take fraction = remaining / items[i].weight, add value * fraction,
+      set remaining = 0, and stop.
+Time Complexity: O(n log n) for sorting, Space Complexity: O(1).
+
+Diagram (Greedy Selection by Value/Weight Ratio, Capacity = 50):
+  Item 1: w=10, v=60  (ratio=6.0) ---> Take 100% (w=10) | Rem = 40
+  Item 2: w=20, v=100 (ratio=5.0) ---> Take 100% (w=20) | Rem = 20
+  Item 3: w=30, v=120 (ratio=4.0) ---> Take 20/30 (66.67%) | Rem = 0
+
+  Knapsack [======10======|===========20===========|=====20(part)=====] = 240.00
+
 Sample Output:
 Knapsack Capacity: 50
 Selected items:

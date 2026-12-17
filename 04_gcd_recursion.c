@@ -16,6 +16,24 @@ int main(void) {
 }
 
 /*
+Algorithm (Euclidean GCD using Recursion):
+1. Take two non-negative integers a and b.
+2. Base Case: If b == 0, return a as the GCD.
+3. Recursive Step: Otherwise, return gcd(b, a % b).
+Time Complexity: O(log(min(a, b))), Space Complexity: O(log(min(a, b))).
+
+Diagram (Euclidean Division Trace for 48 and 18):
+  gcd(48, 18)   [48 % 18 = 12]
+       |
+       v
+  gcd(18, 12)   [18 % 12 = 6]
+       |
+       v
+  gcd(12, 6)    [12 % 6 = 0]
+       |
+       v
+  gcd(6, 0) ---> returns 6
+
 Sample Output:
 Numbers: 48 and 18
 GCD(48, 18) = 6

@@ -63,6 +63,26 @@ int main(void) {
 }
 
 /*
+Algorithm (Prim's Minimum Spanning Tree - Greedy):
+1. Initialize key[] = INF for all vertices, mstSet[] = 0, key[0] = 0, parent[0] = -1.
+2. Repeat V - 1 times:
+   a. Pick vertex u not in mstSet with minimum key[u].
+   b. Add u to mstSet (mstSet[u] = 1).
+   c. For each adjacent vertex v not in mstSet:
+      if graph[u][v] != 0 and graph[u][v] < key[v],
+        set parent[v] = u and key[v] = graph[u][v].
+3. Print edges (parent[i], i) for i = 1..V-1 and sum their weights.
+Time Complexity: O(V^2) with Matrix (O(E log V) with Min-Heap).
+
+Diagram (Graph & Prim's MST):
+      2             3                 MST Selected Edges:
+  (0)---(1)-------(2)                 (0)--(1) : weight 2
+   |    / \       /                   (1)--(2) : weight 3
+  6|  8/   \5   7/                    (1)--(4) : weight 5
+   |  /     \   /                     (0)--(3) : weight 6
+  (3)-------(4)                       Total MST Cost = 16
+        9
+
 Sample Output:
 Edge   Weight
 0 - 1    2

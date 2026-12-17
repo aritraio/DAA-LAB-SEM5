@@ -57,6 +57,25 @@ int main(void) {
 }
 
 /*
+Algorithm (Dijkstra's Shortest Path - Greedy):
+1. Initialize dist[] = INF for all vertices, dist[src] = 0, visited[] = 0.
+2. Repeat V - 1 times:
+   a. Pick unvisited vertex u with minimum dist[u].
+   b. Mark visited[u] = 1.
+   c. Relax neighbors: for each unvisited vertex v with edge (u, v):
+      if dist[u] + graph[u][v] < dist[v], set dist[v] = dist[u] + graph[u][v].
+3. Print dist[] for all vertices. (Requires non-negative edge weights.)
+Time Complexity: O(V^2) with Matrix (O((V + E) log V) with Min-Heap).
+
+Diagram (Weighted Directed Graph & Shortest Distances from 0):
+         10         1
+    (0)----->(1)------->(2)       Final dist[] from 0:
+     |      ^ |          |        0 -> 0 (dist = 0)
+   5 |    3/  |2       4 |        0 -> 3 (dist = 5)
+     v    /   v          v        0 -> 3 -> 4 (dist = 7)
+    (3)----->(4)-------->+        0 -> 3 -> 1 (dist = 8)
+         2                        0 -> 3 -> 1 -> 2 (dist = 9)
+
 Sample Output:
 Vertex   Distance from Source 0
   0		0

@@ -32,6 +32,22 @@ int main(void) {
 }
 
 /*
+Algorithm (Depth First Search - DFS):
+1. Create a visited[] array initialized to 0.
+2. Call dfsUtil(graph, start, visited):
+   a. Mark visited[u] = 1 and print vertex u.
+   b. For each vertex v = 0 to V - 1:
+      If graph[u][v] == 1 and !visited[v], recursively call dfsUtil(graph, v, visited).
+Time Complexity: O(V^2) for Adjacency Matrix (O(V + E) for Adjacency List).
+Space Complexity: O(V) recursion stack.
+
+Diagram (Graph & Depth-First Path from 0):
+       (0)
+      /   \              Traversal Path:
+    (1)   (2)            0 -> 1 -> 3 (backtrack to 1)
+    / \   /                   -> 4 -> 2 (already reachable, or via 4)
+  (3) (4)-+              DFS Order: 0 -> 1 -> 3 -> 4 -> 2
+
 Sample Output:
 DFS Traversal starting from vertex 0: 0 1 3 4 2 
 */

@@ -50,6 +50,23 @@ int main(void) {
 }
 
 /*
+Algorithm (Max and Min using Divide and Conquer):
+1. Base Case 1: If low == high (1 element), return min = max = arr[low].
+2. Base Case 2: If high == low + 1 (2 elements), compare them and return min and max.
+3. Divide: Find mid = (low + high) / 2.
+4. Conquer: Recursively find (min, max) for left [low..mid] and right [mid+1..high].
+5. Combine: Overall min = min(left.min, right.min), max = max(left.max, right.max).
+Time Complexity: O(n) with ~3n/2 - 2 comparisons, Space Complexity: O(log n).
+
+Diagram (Divide and Conquer Tree):
+                 [22, 14, 8, 17, 35, 3, 41, 19] -> (min=3, max=41)
+                   /                         \
+        [22, 14, 8, 17]                  [35, 3, 41, 19]
+        (min=8, max=22)                  (min=3, max=41)
+          /         \                      /         \
+     [22, 14]     [8, 17]             [35, 3]     [41, 19]
+     (14, 22)     (8, 17)             (3, 35)     (19, 41)
+
 Sample Output:
 Array elements: 22 14 8 17 35 3 41 19 
 Minimum element: 3

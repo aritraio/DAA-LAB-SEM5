@@ -31,6 +31,20 @@ int main(void) {
 }
 
 /*
+Algorithm (Linear Search):
+1. Start from index i = 0 of array arr[] of size n.
+2. Compare arr[i] with key.
+3. If arr[i] == key, return index i (element found).
+4. Increment i and repeat until i < n.
+5. If loop ends without a match, return -1 (not found).
+Time Complexity: Best O(1), Average/Worst O(n), Space Complexity: O(1).
+
+Diagram (Sequential Scan for Key = 45):
+  Index:   0     1     2     3     4     5
+  Array: [ 10 | 25 | 30 | 45 | 50 | 75 ]
+           ^     ^     ^     ^
+          !=45  !=45  !=45  ==45 (Found at index 3!)
+
 Sample Output:
 Array: 10 25 30 45 50 75 
 Key to search: 45

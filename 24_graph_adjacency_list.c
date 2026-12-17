@@ -64,6 +64,21 @@ int main(void) {
 }
 
 /*
+Algorithm (Graph Representation using Adjacency List):
+1. Create an array of V linked-list head pointers adjList[V], initialized to NULL.
+2. For each undirected edge (u, v):
+   a. Allocate a node for v and insert it at the head of adjList[u].
+   b. Allocate a node for u and insert it at the head of adjList[v].
+3. Traverse each vertex's linked list to display neighbors, and free memory at end.
+Space Complexity: O(V + E).
+
+Diagram (Undirected Graph & Linked Lists):
+     (0)---(1)         0 | -> [2] -> [1] -> NULL
+      |    /           1 | -> [2] -> [0] -> NULL
+     (2)--/            2 | -> [3] -> [1] -> [0] -> NULL
+      |                3 | -> [2] -> NULL
+     (3)
+
 Sample Output:
 Adjacency List (4 vertices):
 Vertex 0: -> 2 -> 1

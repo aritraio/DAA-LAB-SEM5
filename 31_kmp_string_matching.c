@@ -65,6 +65,22 @@ int main(void) {
 }
 
 /*
+Algorithm (KMP String Matching Algorithm):
+1. Preprocess pattern to build lps[0..m-1] (Longest Proper Prefix Suffix table).
+2. Initialize i = 0 (text index), j = 0 (pattern index).
+3. While i < n:
+   a. If pattern[j] == text[i], increment i and j.
+   b. If j == m: pattern found at index (i - j); set j = lps[j - 1].
+   c. Else if i < n and pattern[j] != text[i]:
+      if j != 0, set j = lps[j - 1]; else increment i.
+Time Complexity: O(n + m), Space Complexity: O(m).
+
+Diagram (KMP Non-Backtracking Match):
+  Text:    A B A B D A B A C D A B A B C A B A B
+  Pattern: A B A B C A B A B   (mismatch at j=4: 'D' != 'C')
+               |-> skip via lps[3]=2 -> align "AB" and continue!
+  Match found at index 10:     A B A B C A B A B
+
 Sample Output:
 Text:    ABABDABACDABABCABAB
 Pattern: ABABCABAB

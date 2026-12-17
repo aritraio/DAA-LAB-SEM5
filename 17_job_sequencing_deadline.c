@@ -63,6 +63,22 @@ int main(void) {
 }
 
 /*
+Algorithm (Job Sequencing with Deadline - Greedy):
+1. Sort all jobs in descending order of profit.
+2. Find maxDeadline among all jobs and create a slot[] array of size maxDeadline
+   marked empty (occupied[] = 0).
+3. For each job in sorted order:
+   a. Search backward from slot = (job.deadline - 1) down to 0.
+   b. Place the job in the first free slot found, mark it occupied, and add profit.
+Time Complexity: O(n^2) (or O(n log n) with DSU), Space Complexity: O(maxDeadline).
+
+Diagram (Gantt Time Slots):
+  Sorted Jobs: A(d=2, p=100), C(d=2, p=27), D(d=1, p=25), B(d=1, p=19), E(d=3, p=15)
+
+  Time:    0 -------- 1 -------- 2 -------- 3
+  Slots:   |    C     |    A     |    E     |
+                (27)       (100)      (15)   --> Total Profit = 142
+
 Sample Output:
 Job sequence for maximum profit: C A E 
 Total Profit = 142
